@@ -1,9 +1,28 @@
 Popzy.elements = [];
 
 function Popzy(options = {}) {
+    if (!options.content && !options.templateId) {
+        console.error("You must provide one of 'content' or 'templateId'.");
+        return;
+    }
+    if (options.content && options.templateId) {
+        options.templateId = null;
+        console.warn(
+            "Both 'content' and 'templateId' are specified. 'content' will take precedence, and 'templateId' will be ignored.",
+        );
+    }
+
+    if (options.templateId) {
+        this.template = document.querySelector(`#${options.templateId}`);
+        if (!this.template) {
+            return console.error(`#${options.templateId} does not exist!`);
+        }
+    }
+
     this.opt = Object.assign(
         {
             // templateId,
+            content: "",
             closeMethods: ["button", "overlay", "escape"],
             destroyOnClose: true,
             cssClass: [],
@@ -13,11 +32,6 @@ function Popzy(options = {}) {
         },
         options,
     );
-
-    this.template = document.querySelector(`#${this.opt.templateId}`);
-    if (!this.template) {
-        return console.error(`#${this.opt.templateId} does not exist!`);
-    }
 
     const { closeMethods } = this.opt;
     this._allowButtonClose = closeMethods.includes("button");
@@ -37,9 +51,6 @@ Popzy.prototype._createButton = function (content, cssClassString, onClick) {
 };
 
 Popzy.prototype._build = function () {
-    // Clone node from HTML template
-    const templateContent = this.template.content.cloneNode(true);
-
     // Create modal elements
     this._backdrop = document.createElement("div");
     this._backdrop.className = "popzy__backdrop";
@@ -62,10 +73,17 @@ Popzy.prototype._build = function () {
         container.append(closeBtn);
     }
 
-    const content = document.createElement("div");
-    content.className = "popzy__content";
-    content.append(templateContent);
-    container.append(content);
+    this._modalContent = document.createElement("div");
+    this._modalContent.className = "popzy__content";
+
+    if (this.opt.content) {
+        this._modalContent.append(this.opt.content);
+    } else {
+        // Clone node from HTML template
+        const templateContent = this.template.content.cloneNode(true);
+        this._modalContent.append(templateContent);
+    }
+    container.append(this._modalContent);
 
     // Add footer
     if (this.opt.hasFooter) {
@@ -80,6 +98,10 @@ Popzy.prototype._build = function () {
     // Add to DOM
     this._backdrop.append(container);
     document.body.append(this._backdrop);
+};
+
+Popzy.prototype.setContent = function (content) {
+    this._modalContent.innerHTML = content;
 };
 
 // *****FOOTER*****
