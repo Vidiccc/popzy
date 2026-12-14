@@ -15,7 +15,7 @@
         />
         <link rel="stylesheet" href="./assets/styles.css" media="all" />
         <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon" />
-        <link rel="stylesheet" href="./popzy.min.css" />
+        <link rel="stylesheet" href="./src/popzy.css" />
     </head>
     <body>
         <!-- HEADER -->
@@ -380,7 +380,6 @@ modal.close();</code></pre>
                     <td>Removes the modal and unbinds all events</td>
                 </tr>
             </table>
-
             <footer class="footer"></footer>
         </div>
         <!-- /CONTAINER -->
@@ -388,17 +387,19 @@ modal.close();</code></pre>
         <script src="./assets/highlight/highlight.js"></script>
         <script src="./src/popzy.js"></script>
         <script>
-            //
+            // Highlight code
             hljs.initHighlightingOnLoad();
 
+            // Modal samples
             const modal1 = new Popzy({
-                content: "Hi",
+                content:
+                    "Hi Lorem ipsum, dolor sit amet consectetur adipisicing elit. Rerum, voluptatibus laboriosam blanditiis beatae, voluptates a perspiciatis maiores tenetur earum excepturi deserunt sed non corrupti quibusdam quod accusantium odit. Totam, dolorem.",
                 templateId: "abc",
-                closeMethods: ["escape", "overlay"],
-                hasFooter: true,
+                // closeMethods: ["escape", "overlay"],
+                // hasFooter: true,
             });
 
-            modal1.setFooterContent("HI");
+            // modal1.setFooterContent("HI");
 
             const btn1 = document.querySelector(".js-popzy-modal-1");
             btn1.onclick = () => {

@@ -238,3 +238,12 @@ Popzy.prototype._getScrollbarWidth = function () {
 
     return this._scrollbarWidth;
 };
+
+// Không có footer là bị dính đáy ===
+// closeBtn lỗi outline, cursor
+// on/off scroll
+// scrollLockTarget()
+// _hasScrollBar()
+// Web sẵn padding?
+// ---
+//
