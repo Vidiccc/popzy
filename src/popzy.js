@@ -27,6 +27,8 @@ function Popzy(options = {}) {
             destroyOnClose: true,
             cssClass: [],
             hasFooter: false,
+            enableScrollLock: true,
+            scrollLockTarget: () => document.body,
             // onOpen,
             // onClose,
         },
@@ -158,9 +160,19 @@ Popzy.prototype.open = function () {
         this._backdrop.classList.add("popzy--show");
     }, 0);
 
-    // Off scrolling under modal
-    document.body.classList.add("popzy--no-scrolling");
-    document.body.style.paddingRight = this._getScrollbarWidth() + "px";
+    // Disable scrolling under modal
+    if (this.opt.enableScrollLock) {
+        const target = this.opt.scrollLockTarget();
+        if (this._hasScrollBar(target)) {
+            target.classList.add("popzy--no-scrolling");
+
+            const targetPadRight = parseInt(
+                getComputedStyle(target).paddingRight,
+            );
+            target.style.paddingRight =
+                this._getScrollbarWidth() + targetPadRight + "px";
+        }
+    }
 
     this._onTransitionEnd(this.opt.onOpen);
 
@@ -209,9 +221,13 @@ Popzy.prototype.close = function (destroy = this.opt.destroyOnClose) {
         }
 
         // Enable scrolling
-        if (!Popzy.elements.length) {
-            document.body.classList.remove("popzy--no-scrolling");
-            document.body.style.paddingRight = "";
+        if (!Popzy.elements.length && this.opt.enableScrollLock) {
+            const target = this.opt.scrollLockTarget();
+
+            if (this._hasScrollBar(target)) {
+                target.classList.remove("popzy--no-scrolling");
+                target.style.paddingRight = "";
+            }
         }
 
         if (typeof this.opt.onClose === "function") this.opt.onClose();
@@ -239,11 +255,13 @@ Popzy.prototype._getScrollbarWidth = function () {
     return this._scrollbarWidth;
 };
 
-// Không có footer là bị dính đáy ===
-// closeBtn lỗi outline, cursor
-// on/off scroll
-// scrollLockTarget()
-// _hasScrollBar()
-// Web sẵn padding?
+Popzy.prototype._hasScrollBar = function (target) {
+    return target.scrollHeight > document.documentElement.clientHeight;
+};
+
+// on/off scroll ===
+// scrollLockTarget() ===
+// _hasScrollBar() ===
+// Web có sẵn padding? ->  xóa ScrollBar ghi đè ===
 // ---
-//
+// Khoảng trắng ở header khi open Modal

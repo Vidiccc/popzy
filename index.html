@@ -392,9 +392,13 @@ modal.close();</code></pre>
 
             // Modal samples
             const modal1 = new Popzy({
+                // enableScrollLock: false,
                 content:
                     "Hi Lorem ipsum, dolor sit amet consectetur adipisicing elit. Rerum, voluptatibus laboriosam blanditiis beatae, voluptates a perspiciatis maiores tenetur earum excepturi deserunt sed non corrupti quibusdam quod accusantium odit. Totam, dolorem.",
                 templateId: "abc",
+                // scrollLockTarget: () => {
+                //     return document.documentElement;
+                // },
                 // closeMethods: ["escape", "overlay"],
                 // hasFooter: true,
             });
