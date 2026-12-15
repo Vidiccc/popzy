@@ -79,7 +79,7 @@ Popzy.prototype._build = function () {
     this._modalContent.className = "popzy__content";
 
     if (this.opt.content) {
-        this._modalContent.append(this.opt.content);
+        this._modalContent.innerHTML = this.opt.content;
     } else {
         // Clone node from HTML template
         const templateContent = this.template.content.cloneNode(true);

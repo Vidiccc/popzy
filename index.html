@@ -391,22 +391,17 @@ modal.close();</code></pre>
             hljs.initHighlightingOnLoad();
 
             // Modal samples
+
+            // Basic Modal
+            const modal1Btn = document.querySelector(".js-popzy-modal-1");
             const modal1 = new Popzy({
-                // enableScrollLock: false,
-                content:
-                    "Hi Lorem ipsum, dolor sit amet consectetur adipisicing elit. Rerum, voluptatibus laboriosam blanditiis beatae, voluptates a perspiciatis maiores tenetur earum excepturi deserunt sed non corrupti quibusdam quod accusantium odit. Totam, dolorem.",
-                templateId: "abc",
-                // scrollLockTarget: () => {
-                //     return document.documentElement;
-                // },
-                // closeMethods: ["escape", "overlay"],
-                // hasFooter: true,
+                content: `
+                    <h1>Basic Modal</h1>
+                    <p>This is a simple modal. You can customize its content as per your requirements.</p>
+                `,
             });
 
-            // modal1.setFooterContent("HI");
-
-            const btn1 = document.querySelector(".js-popzy-modal-1");
-            btn1.onclick = () => {
+            modal1Btn.onclick = () => {
                 modal1.open();
             };
         </script>
