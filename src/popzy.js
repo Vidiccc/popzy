@@ -195,7 +195,6 @@ Popzy.prototype.open = function () {
 
 Popzy.prototype._handleEscapeEvent = function (e) {
     const lastModal = Popzy.elements[Popzy.elements.length - 1];
-    console.log(this);
 
     if (e.key === "Escape" && this === lastModal) {
         this.close();
@@ -265,5 +264,3 @@ Popzy.prototype._hasScrollBar = function (target) {
     }
     return target.scrollHeight > target.clientHeight;
 };
-
-// Khoảng trắng ở header khi open Modal
