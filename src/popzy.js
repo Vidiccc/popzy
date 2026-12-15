@@ -256,12 +256,14 @@ Popzy.prototype._getScrollbarWidth = function () {
 };
 
 Popzy.prototype._hasScrollBar = function (target) {
-    return target.scrollHeight > document.documentElement.clientHeight;
+    if ([document.body, document.documentElement].includes(target)) {
+        return (
+            document.body.scrollHeight > document.body.clientHeight ||
+            document.documentElement.scrollHeight >
+                document.documentElement.clientHeight
+        );
+    }
+    return target.scrollHeight > target.clientHeight;
 };
 
-// on/off scroll ===
-// scrollLockTarget() ===
-// _hasScrollBar() ===
-// Web có sẵn padding? ->  xóa ScrollBar ghi đè ===
-// ---
 // Khoảng trắng ở header khi open Modal
